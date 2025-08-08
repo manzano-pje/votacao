@@ -1,66 +1,32 @@
-## Foundry
+# Sistema de Votação Descentralizado
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Este projeto é um sistema de votação simples e seguro, desenvolvido em **Solidity**. Ele demonstra um fluxo completo de eleição, desde o cadastro de candidatos até a divulgação do vencedor, garantindo transparência e imutabilidade através da tecnologia blockchain.
 
-Foundry consists of:
+### Funcionalidades
 
--   **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
--   **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
--   **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
--   **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+O sistema foi projetado com três funcionalidades principais, todas controladas por um contrato inteligente:
 
-## Documentation
+* **Cadastro de Candidatos:** O dono do contrato pode cadastrar novos candidatos, associando um nome e um número de identificação a cada um.
+* **Votação:** Os eleitores se conectam ao contrato para registrar seu voto. O sistema faz uma verificação para garantir que cada eleitor vote apenas uma vez, prevenindo fraudes.
+* **Anúncio do Vencedor:** Somente o dono do contrato pode encerrar a votação. Ao ser fechada, o sistema contabiliza os votos e declara o candidato vencedor, exibindo seu número, nome e a quantidade total de votos.
 
-https://book.getfoundry.sh/
+### Tecnologias Utilizadas
 
-## Usage
+O projeto foi desenvolvido e testado no ecossistema Ethereum.
 
-### Build
+* **Solidity:** Linguagem de programação para contratos inteligentes.
+* **Remix IDE:** Ambiente de desenvolvimento integrado utilizado para a criação e testes do sistema.
 
-```shell
-$ forge build
-```
+### Como Funciona
 
-### Test
+O fluxo de votação é gerenciado diretamente pelo contrato inteligente, garantindo que as regras sejam aplicadas de forma automática e transparente.
 
-```shell
-$ forge test
-```
+1.  **Início da Eleição:** O dono do contrato inicia o processo cadastrando os candidatos.
+2.  **Período de Votação:** Eleitores votam conectando-se ao contrato. A validação de "voto único" é feita no momento da transação.
+3.  **Fechamento e Resultado:** A votação é encerrada pelo dono do contrato. O resultado é processado e disponibilizado publicamente, registrando o ganhador permanentemente na blockchain.
 
-### Format
+### Executando o Projeto
 
-```shell
-$ forge fmt
-```
+Para interagir com este sistema, você pode clonar o repositório e utilizar a IDE Remix para implantar e testar o contrato.
 
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+git clone https://github.com/manzano-pje/votacao.git
